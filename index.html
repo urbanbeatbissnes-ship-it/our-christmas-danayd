@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b1b">
+<title>OUR CHRISTMAS — Danayd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Nunito+Sans:wght@600;700;800;900&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="aurora aurora-a"></div><div class="aurora aurora-b"></div><div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Our Christmas"><span class="brand-mark">✦</span> OUR <b>CHRISTMAS</b></a>
+  <div class="top-actions"><span class="live-dot"></span><span class="tiny-label">A PRIVATE UNIVERSE FOR DANAYD</span><button id="soundToggle" class="icon-btn" aria-label="Activar o desactivar sonido" aria-pressed="false">🔇</button></div>
+</header>
+
+<div class="world-scene" aria-hidden="true"><div class="sky-stars"></div><div class="mountain-range"></div><div class="mountain-range mountain-near"></div><div class="pine-forest forest-back"></div><div class="pine-forest forest-mid"></div><div class="pine-forest forest-front"></div><div class="village"><i></i><i></i><i></i></div><div class="snow-ground"></div><div class="world-gifts"><b></b><b></b><b></b></div><div class="snow-haze"></div></div>
+<div id="guide" class="guide-overlay"><div class="guide-card"><p class="eyebrow">ANTES DE COMENZAR</p><h2>Tu mapa para esta <em>aventura.</em></h2><p class="muted">Un pequeño recorrido para descubrir cada rincón de nuestro mundo.</p><div class="guide-steps"><p><b>01 · Portales</b> Explora los cuatro portales del universo para descubrir cada experiencia.</p><p><b>02 · Recuerdos</b> Toca las fotografías para ampliarlas y pulsa reproducir en los videos.</p><p><b>03 · Árbol</b> Enciende los adornos y las estrellas para revelar deseos y mensajes.</p><p><b>04 · Juego</b> Responde las preguntas; cada respuesta desbloquea una pequeña sorpresa.</p><p><b>05 · Regalos y carta</b> Abre los regalos del escenario y completa los portales para llegar a la carta final.</p></div><button id="startExperience" class="primary-btn">COMENZAR MI EXPERIENCIA <span>✦</span></button></div></div>
+<div id="lightbox" class="lightbox" aria-hidden="true"><button id="lightboxClose" aria-label="Cerrar">×</button><div id="lightboxContent"></div></div>
+<main>
+<section id="intro" class="screen intro active">
+  <div class="intro-orbit orbit-one"></div><div class="intro-orbit orbit-two"></div>
+  <div class="intro-content"><div class="christmas-badge">✦ SEASON OF MAGIC · MERRY CHRISTMAS ✦</div>
+    <div class="eyebrow"><span></span> CHRISTMAS EXPERIENCE · 2026</div>
+    <div class="hero-star">✧</div><div class="hero-baubles"><span>❄</span><span>✦</span><span>❄</span></div>
+    <p class="overline">UN REGALO HECHO DE RECUERDOS</p>
+    <h1>For you,<br><em>Danayd.</em></h1>
+    <p class="intro-copy">Hay universos que se sienten como un hogar.<br>Este pequeño universo es para ti.</p>
+    <button id="enterBtn" class="primary-btn">DESCUBRIR NUESTRO UNIVERSO <span>↗</span></button>
+    <div class="scroll-hint">UNA EXPERIENCIA SOLO PARA TI <span>↓</span></div>
+  </div>
+  <button class="hidden-gift gift-one" data-gift="Hay regalos que no caben en una caja: los recuerdos que construimos juntos.">ABRIR REGALO</button><button class="hidden-gift gift-two" data-gift="Mi deseo para esta Navidad es seguir descubriendo el mundo contigo.">ABRIR REGALO</button><div class="floating-snow snow-a">✧</div><div class="floating-snow snow-b">✦</div><div class="floating-snow snow-c">✧</div>
+</section>
+
+<section id="hub" class="screen hub">
+  <div class="section-head">
+    <div><p class="eyebrow">01 / NUESTRO PEQUEÑO UNIVERSO</p><h2>Hola, <em>Danayd.</em></h2><p class="muted">Hay pequeñas sorpresas esperando por ti. Explora cada portal.</p></div>
+    <div class="progress-wrap"><span id="progressText">0 DE 4 DESCUBIERTOS</span><div class="progress"><i id="progressBar"></i></div></div>
+  </div>
+  <div class="portal-grid">
+    <button class="portal portal-photo" data-open="memories"><span class="portal-icon">▧</span><span class="portal-num">01</span><strong>NUESTROS<br>RECUERDOS</strong><small>Una constelación de momentos</small><span class="portal-arrow">↗</span></button>
+    <button class="portal portal-tree" data-open="tree"><span class="portal-icon">✧</span><span class="portal-num">02</span><strong>EL ÁRBOL<br>DE LOS DESEOS</strong><small>Enciende nuestras estrellas</small><span class="portal-arrow">↗</span></button>
+    <button class="portal portal-game" data-open="quiz"><span class="portal-icon">⌘</span><span class="portal-num">03</span><strong>CONEXIÓN<br>ESPECIAL</strong><small>Un pequeño juego para dos</small><span class="portal-arrow">↗</span></button>
+    <button class="portal portal-letter" data-open="letter"><span class="portal-icon">✉</span><span class="portal-num">04</span><strong>MENSAJE<br>DEL CORAZÓN</strong><small>Una carta solo para ti</small><span class="portal-arrow">↗</span></button>
+  </div>
+  <div class="hub-discovery"><div class="hub-starfield" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i></div><p class="eyebrow">UN SECRETO ENTRE LAS ESTRELLAS</p><h3 id="hubSurpriseText">Hay una sorpresa escondida en este cielo…</h3><button id="hubSurprise" class="secondary-btn">DESCUBRIR SORPRESA ✨</button><div class="hub-memory-counter"><span>✧</span> Cada portal guarda una parte de nuestra historia <span>✧</span></div></div><div class="holiday-strip"><span>🎄</span> A LITTLE CHRISTMAS MAGIC, MADE JUST FOR YOU <span>❄</span></div><div class="hub-footer"><span>MADE WITH LOVE</span><span>✦</span><span>DECEMBER 24, 2026</span></div>
+</section>
+
+<section id="memories" class="screen sub-screen">
+  <button class="back-btn" data-back>← VOLVER AL UNIVERSO</button>
+  <div class="sub-heading"><p class="eyebrow">02 / ARCHIVO DE MOMENTOS</p><h2>Nuestra <em>constelación.</em></h2><p class="muted">Cada fotografía guarda un instante que merece seguir brillando.</p></div>
+  <div class="photo-grid" id="featuredGallery"></div>
+  <div class="media-library"><div class="media-library-head"><div><p class="eyebrow">ÁLBUM EXTRA</p><h3>Más momentos <em>juntos.</em></h3><p class="muted">Agrega todas las fotografías y videos que quieras.</p></div><p class="muted" id="galleryHint">Recuerdos preparados especialmente para ti.</p></div><div id="mediaWall" class="media-wall"></div></div>
+  <p class="photo-note">Cada recuerdo se abre para verlo con calma.</p>
+  <button class="secondary-btn mark-done" data-complete="memories">GUARDAR ESTE RECUERDO ✓</button>
+</section>
+
+<section id="tree" class="screen sub-screen">
+  <button class="back-btn" data-back>← VOLVER AL UNIVERSO</button>
+  <div class="sub-heading"><p class="eyebrow">03 / JARDÍN DE LUZ</p><h2>Enciende nuestros <em>deseos.</em></h2><p class="muted">Toca cada estrella y descubre un deseo que quiero compartir contigo.</p></div>
+  <div class="tree-stage"><div class="tree-garland garland-one">✦　·　✧　·　✦　·　✧</div><div class="tree-garland garland-two">✧　·　✦　·　✧　·　✦</div>
+    <div class="tree-glow"></div><div class="tree-star">✦</div>
+    <div class="tree-shape"><div class="tree-layer l1"></div><div class="tree-layer l2"></div><div class="tree-layer l3"></div><div class="tree-trunk"></div></div>
+    <button class="ornament o1" data-wish="Que nunca nos falten motivos para sonreír.">✧</button>
+    <button class="ornament o2" data-wish="Que sigamos creando recuerdos que nos hagan felices.">✦</button>
+    <button class="ornament o3" data-wish="Que cada nuevo comienzo nos encuentre juntos.">✧</button>
+    <button class="ornament o4" data-wish="Que siempre encontremos luz incluso en los días difíciles.">✦</button>
+    <button class="ornament o5" data-wish="Y que nunca olvides lo especial que eres para mí.">✧</button>
+  </div>
+  <div id="wishMessage" class="wish-message">✦ Selecciona una estrella para revelar un deseo ✦</div>
+  <button class="secondary-btn mark-done" data-complete="tree">MIS DESEOS ESTÁN ENCENDIDOS ✓</button>
+</section>
+
+<section id="quiz" class="screen sub-screen">
+  <button class="back-btn" data-back>← VOLVER AL UNIVERSO</button>
+  <div class="sub-heading"><p class="eyebrow">04 / FRECUENCIA DEL CORAZÓN</p><h2>¿Cuánto nos <em>conocemos?</em></h2><p class="muted">Responde estas pequeñas preguntas. No hay respuestas incorrectas.</p></div>
+  <div class="quiz-card">
+    <div class="quiz-count" id="quizCount">PREGUNTA 01 / 03</div>
+    <h3 id="question">¿Qué hace especial un momento juntos?</h3>
+    <div id="answers" class="answers"></div>
+    <p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p>
+    <button id="nextQuestion" class="primary-btn" disabled>CONTINUAR <span>→</span></button>
+  </div>
+</section>
+
+<section id="letter" class="screen sub-screen">
+  <button class="back-btn" data-back>← VOLVER AL UNIVERSO</button>
+  <div class="letter-wrap">
+    <p class="eyebrow">05 / TRANSMISIÓN DESDE EL CORAZÓN</p>
+    <div class="letter-icon">✉</div>
+    <h2>Un mensaje<br><em>para ti.</em></h2>
+    <p class="letter-lead">Hay algo que quiero recordarte esta Navidad.</p>
+    <button id="revealLetter" class="primary-btn">ABRIR MI CARTA <span>✧</span></button>
+    <article id="letterText" class="letter-paper" hidden>
+      <p>Para Danayd,</p>
+      <p>Esta Navidad, mi regalo favorito sigue siendo tenerte a mi lado. ❤️</p>
+      <p>Entre tantas luces, regalos y momentos, quiero que sepas que compartir la vida contigo hace que los días tengan algo especial. Gracias por cada sonrisa, cada aventura y cada recuerdo que vamos construyendo.</p>
+      <p>Deseo que esta Navidad nos regale nuevas razones para abrazarnos, reír y seguir eligiéndonos.</p>
+      <p class="signature">Con todo mi cariño, para ti. <span>♥</span></p>
+    </article>
+  </div>
+  <button class="secondary-btn mark-done" data-complete="letter">GUARDAR ESTE MENSAJE ✓</button>
+</section>
+
+<section id="finale" class="screen finale">
+  <div class="final-glow"></div><div class="final-content">
+    <p class="eyebrow">UNA ÚLTIMA COSA...</p><div class="final-holiday">MERRY & BRIGHT</div><div class="final-heart">♥</div>
+    <h2>Mi lugar favorito<br><em>es contigo.</em></h2>
+    <p>Esta Navidad, mi regalo favorito sigue siendo tenerte a mi lado. ❤️</p>
+    <div class="final-sign">MERRY CHRISTMAS, DANAYD <span>✦</span></div>
+    <button id="replayBtn" class="secondary-btn">VOLVER A EXPLORAR ↺</button>
+  </div>
+</section>
+</main>
+<div id="modal" class="modal" aria-hidden="true"><div class="modal-card"><button id="closeModal" class="modal-close">×</button><div class="modal-spark">✦</div><p id="modalText"></p></div></div>
+<script src="admin-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body></html>

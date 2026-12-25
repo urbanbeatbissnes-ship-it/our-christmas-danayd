@@ -1,0 +1,31 @@
+OUR CHRISTMAS DANAYD — V10
+===========================
+
+V10 parte del proyecto V9 y conserva sus experiencias, galería, videos, árbol,
+minijuego, carta, regalos, música y panel de administración.
+
+CAMBIOS V10
+- Diseño adaptable para celulares en vertical y horizontal, tablets y computadoras.
+- Panel administrador ocupa toda la pantalla en móviles, con controles táctiles grandes.
+- El campo “Texto principal de la página central” modifica el encabezado “Hola, Danayd”.
+- El encabezado central se actualiza al guardar y conserva formato destacado.
+- Selectores independientes para color de títulos principales y textos secundarios.
+- Los colores se previsualizan inmediatamente y se guardan en este navegador.
+- Se mantienen los selectores de color de acento y fondo del escenario.
+
+INSTALACIÓN
+1. Descomprime el ZIP completo en una carpeta nueva.
+2. Abre index.html para la experiencia visitante.
+3. Para administrar, ejecuta ABRIR_ADMINISTRADOR.bat o abre index.html?admin=1.
+4. Contraseña inicial: CAMBIAR-ESTA-CLAVE (se cambia en admin-config.js).
+5. En “Contenido y bienvenida”, edita “Texto principal de la página central”.
+6. En “Colores y tipografía”, cambia los dos colores de texto y pulsa Guardar.
+
+IMPORTANTE
+- Los cambios de texto/colores se guardan en localStorage del navegador y equipo actual.
+- Fotos, videos y música se guardan en IndexedDB del mismo navegador/equipo.
+- Para compartir cambios entre celular y computadora se requiere sincronización en la nube.
+- La contraseña JavaScript es un bloqueo básico de interfaz, no autenticación segura
+  para publicar en Internet.
+- La reproducción automática audible está limitada por el navegador hasta que el
+  visitante interactúe con la página.
